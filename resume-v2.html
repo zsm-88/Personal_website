@@ -3,241 +3,369 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-  <meta name="description" content="郑舒棉的在线简历 — 软件工程师 / 硬件工程师实习生，深圳信息职业技术大学，擅长 C 语言、STM32、FreeRTOS、Linux 与 UART/I2C/SPI 驱动开发，以及嘉立创EDA 原理图与 PCB Layout、SMD/DIP 焊接与硬件调试。" />
+  <meta name="description" content="郑舒棉的在线简历 — 软件工程师 / 硬件工程师实习生，深圳信息职业技术大学（大专）智能产品开发与应用专业，擅长 C 语言、STM32、FreeRTOS、Linux 与 UART/I2C/SPI 驱动开发，以及嘉立创EDA 原理图与 PCB Layout、SMD/DIP 焊接与硬件调试。" />
   <meta name="keywords" content="郑舒棉,简历,软件工程师,硬件工程师,嵌入式开发,STM32,ESP32,Linux,单片机,FreeRTOS,PCB设计" />
   <meta name="author" content="郑舒棉" />
   <meta property="og:title" content="郑舒棉 - 软件工程师 / 硬件工程师实习生简历" />
   <meta property="og:description" content="郑舒棉的在线简历 — 软件工程师 / 硬件工程师实习生，擅长 C 语言、STM32、FreeRTOS、Linux 与 UART/I2C/SPI 驱动开发，以及嘉立创EDA 原理图与 PCB Layout、SMD/DIP 焊接与硬件调试。" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zsm-88.github.io/Personal_website/resume.html" />
+  <meta property="og:url" content="https://zsm-88.github.io/Personal_website/resume-v2.html" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:image" content="https://zsm-88.github.io/Personal_website/%E5%9B%BE%E7%89%87/%E7%9B%B8%E7%89%87.jpg" />
-  <link rel="canonical" href="https://zsm-88.github.io/Personal_website/resume.html" />
+  <link rel="canonical" href="https://zsm-88.github.io/Personal_website/resume-v2.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <title>郑舒棉 - 简历</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>郑舒棉 - 软件 / 硬件工程师实习生简历</title>
   <style>
+    :root {
+      --blue: #2563eb;
+      --blue-soft: #60a5fa;
+      --ink: #111827;
+      --text: #374151;
+      --muted: #6b7280;
+      --faint: #9ca3af;
+      --line: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #eef1f5;
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 工具栏（仅屏幕显示） */
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 16px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a { color: var(--muted); font-size: 13px; text-decoration: none; }
+    .toolbar a:hover { color: var(--blue); }
+    .toolbar-right { text-align: right; }
+    .toolbar button {
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, .25);
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+    .toolbar-right p { margin: 6px 0 0; font-size: 11.5px; color: var(--faint); }
+
+    /* A4 纸张 */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 4px auto 40px;
+      padding: 13mm 15mm;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* 头部 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 13px;
+      border-bottom: 1.5px solid var(--blue);
+    }
+    .header-main { min-width: 0; }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: 3px;
+      color: var(--ink);
+    }
+    .target {
+      margin: 7px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .contact {
+      list-style: none;
+      margin: 11px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .contact li + li::before {
+      content: "·";
+      margin: 0 8px;
+      color: #d1d5db;
+    }
+    .photo {
+      width: 86px;
+      aspect-ratio: 295 / 413;
+      object-fit: cover;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    /* 板块 */
+    section { margin-top: 15px; break-inside: avoid; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .date { font-size: 12px; color: var(--faint); white-space: nowrap; }
+    .line { margin: 4px 0 0; }
+    .label { font-weight: 600; color: var(--ink); margin-right: 6px; }
+    .sep { margin: 0 8px; color: #d1d5db; }
+
+    /* 教育背景 */
+    .edu-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .edu-sub { margin-left: 10px; color: var(--muted); }
+
+    /* 专业技能 */
+    .skills {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 4px 12px;
+      font-size: 12.5px;
+    }
+    .skill-key { font-weight: 600; color: var(--blue); }
+
+    /* 项目经历 */
+    .project + .project { margin-top: 11px; }
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .points { list-style: none; margin: 4px 0 0; padding: 0; }
+    .points li {
+      position: relative;
+      padding-left: 12px;
+      margin-top: 2px;
+    }
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.72em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+    }
+    .points b { color: var(--ink); font-weight: 600; }
+
+    /* 实训作品 */
+    .works {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 24px;
+      font-size: 12.5px;
+      color: #4b5563;
+    }
+    .works p { margin: 0; }
+    .works b { color: var(--ink); font-weight: 600; }
+
+    /* 荣誉奖项 */
+    .honors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 24px;
+      font-size: 12.5px;
+      color: #4b5563;
+    }
+    .honors { margin: 4px 0 0; font-size: 12.5px; color: #4b5563; }
+    .honors b, .honors-grid b { color: var(--ink); font-weight: 600; }
+
+    @media screen and (max-width: 820px) {
+      .toolbar { padding: 12px 14px; }
+      .page {
+        width: auto;
+        min-height: 0;
+        margin: 4px 10px 24px;
+        padding: 22px 18px;
+      }
+      .skills { grid-template-columns: 1fr; gap: 2px; }
+      .skill-key { margin-top: 4px; }
+      .works { grid-template-columns: 1fr; }
+      .honors-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 0; }
     @media print {
-      @page { size: A4; margin: 0.3in; }
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff !important; }
+      html, body { background: #fff !important; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .no-print { display: none !important; }
-      .resume-wrap { margin: 0 !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
-
-      section { break-inside: avoid; margin-bottom: 0.25rem !important; }
-
-      /* 字号与层级（标题 > 正文 > 小字，保持对比） */
-      h1, h2, h3 { line-height: 1.2 !important; }
-      h2 { font-size: 17px !important; margin-bottom: 0.25rem !important; padding-bottom: 0.15rem !important; }
-      .text-base { font-size: 17px !important; }
-      .text-sm { font-size: 15px !important; line-height: 1.4 !important; }
-      .text-xs { font-size: 12.5px !important; }
-      .text-3xl { font-size: 28px !important; }
-      .md\:text-4xl { font-size: 32px !important; }
-
-      /* 压缩间距（省空间但不破坏层级） */
-      .border-b { padding-bottom: 0.25rem !important; margin-bottom: 0.35rem !important; }
-      .mb-4 { margin-bottom: 0.4rem !important; }
-      .mt-2 { margin-top: 0.25rem !important; }
-      .mt-1\.5 { margin-top: 0.2rem !important; }
-      ul { margin-top: 0.15rem !important; }
-      li { margin-bottom: 0.1rem !important; }
-      .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.2rem !important; }
-      .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem !important; }
-      .gap-y-1\.5 { row-gap: 0.25rem !important; }
-
-      /* 项目：强制图片左、文字右的横向布局 */
-      .md\:flex-row { flex-direction: row !important; }
-      .md\:w-1\/4 { width: 25% !important; }
-      .md\:gap-6 { gap: 0.75rem !important; }
-
-      /* 头像：放大并按原图比例（295:413）显示，避免裁掉头顶 */
-      .w-20 { width: 7rem !important; }
-      .aspect-\[295\/413\] { aspect-ratio: 295 / 413 !important; }
-
-      /* 教育背景：校名 / 专业 / 日期三分栏。A4 内容区 736px 低于 md 断点 768px，
-         这些 md: 类在打印时不会生效，必须显式写死 */
-      .md\:justify-between { justify-content: space-between !important; }
-      .md\:mt-0 { margin-top: 0 !important; }
-      .md\:shrink-0 { flex-shrink: 0 !important; }
-      .md\:items-baseline { align-items: baseline !important; }
-      .md\:w-1\/3 { width: 33.333333% !important; }
-      .md\:text-center { text-align: center !important; }
-      .md\:text-right { text-align: right !important; }
-
-      /* 荣誉奖项网格：强制两列（A4 内容区 736px 低于 md 断点 768px，否则退化成单列） */
-      .grid-cols-1 { grid-template-columns: repeat(2, 1fr) !important; }
-      .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr) !important; }
-
-      /* 实训作品：两列、紧凑 */
-      .gap-y-2\.5 { row-gap: 0.3rem !important; }
-      .gap-x-6 { column-gap: 1rem !important; }
-
-      /* 技能标签 */
-      .skill-tag { font-size: 11px !important; padding: 0.1rem 0.35rem !important; }
-    }
-    .skill-tag {
-      transition: all 0.3s ease;
-    }
-    .skill-tag:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(37,99,235,0.15);
-    }
-    @media (max-width: 767px) {
-      .resume-wrap { margin-left: 0.5rem; margin-right: 0.5rem; }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 !important;
+        padding: 12mm 14mm;
+        border-radius: 0;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      section { break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-gray-100 font-sans leading-relaxed text-gray-800">
+<body>
 
   <!-- 工具栏 -->
-  <div class="no-print mx-auto flex max-w-3xl flex-col items-center justify-between gap-3 px-2 py-4 sm:flex-row">
-    <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-blue-600">← 返回个人主页</a>
-    <div class="w-full text-center sm:w-auto sm:text-right">
-      <button onclick="window.print()" class="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm text-white shadow-sm transition hover:bg-blue-700 sm:w-auto sm:py-2">保存为 PDF / 打印</button>
-      <p class="mt-2 text-xs text-gray-400">在打印窗口选择“另存为 PDF”</p>
+  <div class="no-print toolbar">
+    <a href="index.html">← 返回个人主页</a>
+    <div class="toolbar-right">
+      <button onclick="window.print()">保存为 PDF / 打印</button>
+      <p>打印窗口选择“另存为 PDF”，纸张 A4</p>
     </div>
   </div>
 
-  <div class="max-w-3xl mx-auto bg-white shadow-lg p-5 md:p-12 my-4 rounded-xl resume-wrap">
+  <main class="page">
 
-    <!-- 头部：照片 + 基本信息 -->
-    <div class="flex items-start gap-4 md:gap-6 border-b pb-5 mb-6">
-      <div class="w-20 md:w-28 aspect-[295/413] rounded-xl overflow-hidden shrink-0 bg-gray-100 shadow-sm">
-        <img src="图片/相片.jpg" alt="郑舒棉" class="w-full h-full object-cover">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="header-main">
+        <h1>郑舒棉</h1>
+        <p class="target">求职意向：软件工程师 / 硬件工程师 实习生</p>
+        <ul class="contact">
+          <li>2647703552@qq.com</li>
+          <li>19880841256</li>
+          <li>现居深圳</li>
+          <li>籍贯：广东汕头</li>
+        </ul>
       </div>
-      <div class="flex-1 min-w-0">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900">郑舒棉</h1>
-        <p class="text-base md:text-lg text-blue-600 font-medium mt-0.5">求职意向：软件工程师 / 硬件工程师 实习生</p>
-        <div class="text-sm md:text-base text-gray-500 mt-2 space-y-0.5">
-          <p class="break-all">📧 2647703552@qq.com &nbsp;·&nbsp; 📱 19880841256 &nbsp;·&nbsp; 🏠 现居深圳</p>
+      <img class="photo" src="图片/相片.jpg" alt="郑舒棉">
+    </header>
+
+    <!-- 教育背景 -->
+    <section>
+      <h2>教育背景</h2>
+      <div class="row">
+        <div>
+          <span class="edu-name">深圳信息职业技术大学</span>
+          <span class="edu-sub">智能产品开发与应用（大专）</span>
         </div>
+        <span class="date">2024.09 – 2027.06</span>
       </div>
-    </div>
-
-    <!-- 个人简介 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>个人简介
-      </h2>
-      <p class="text-sm text-gray-600 leading-relaxed">
-        具备软硬结合的嵌入式项目经验，能独立完成 STM32 / ESP32 程序开发，
-        以及电路原理图设计、PCB Layout、焊接装配与板级调试。
+      <p class="line">
+        <span class="label">学分绩点</span>4.0
+        <span class="sep">·</span>
+        <span class="label">主修课程</span>程序设计基础、单片机应用、数字/模拟电子技术、PCB 设计、Linux 系统编程、计算机视觉
       </p>
     </section>
 
-    <!-- 教育背景 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>教育背景
-      </h2>
-      <div class="flex flex-col md:flex-row md:items-baseline">
-        <span class="font-semibold text-gray-900 md:w-1/3">深圳信息职业技术大学</span>
-        <span class="text-sm text-gray-500 mt-0.5 md:mt-0 md:w-1/3 md:text-center">智能产品开发与应用（大专）</span>
-        <span class="text-xs text-gray-400 mt-1 md:mt-0 md:w-1/3 md:text-right">2024.09 - 2027.06</span>
+    <!-- 专业技能 -->
+    <section>
+      <h2>专业技能</h2>
+      <div class="skills">
+        <span class="skill-key">编程语言</span>
+        <span>C 语言（数据结构、指针、结构体与内存管理）</span>
+        <span class="skill-key">单片机</span>
+        <span>51、STM32（标准库 / HAL 库 / 寄存器）、FreeRTOS；了解 Cortex-M3 内核原理，能编写外设驱动与电机控制程序</span>
+        <span class="skill-key">通信协议</span>
+        <span>UART / I2C / SPI（能编写驱动，配合示波器分析时序）、MQTT（Wi-Fi 联网、OneNet 云平台）</span>
+        <span class="skill-key">硬件设计</span>
+        <span>嘉立创EDA 原理图 / PCB Layout、打样成板；SMD / DIP 手工焊接返修；万用表、示波器、逻辑分析仪排障</span>
+        <span class="skill-key">视觉控制</span>
+        <span>摄像头图像采集与目标检测，PID 算法闭环控制（2026 电赛 H 题钢球位置识别）</span>
+        <span class="skill-key">开发工具</span>
+        <span>Linux 基础命令、Git、Keil、VSCode；有 Arduino、ESP32、TI MSPM0 等平台开发经验</span>
       </div>
-      <div class="text-sm text-gray-500 mt-1.5 space-y-1">
-        <p>🎓 学分绩点：<span class="font-medium text-gray-700">4.0</span></p>
-        <p>📖 主修课程：程序设计基础、单片机应用技术、数字/模拟电子技术、PCB 设计、Linux 系统编程、计算机视觉</p>
+    </section>
+
+    <!-- 项目经历 -->
+    <section>
+      <h2>项目经历</h2>
+
+      <article class="project">
+        <div class="row">
+          <h3>智能植物养护系统</h3>
+          <span class="date">2025</span>
+        </div>
+        <ul class="points">
+          <li><b>独立完成</b>基于 STM32F103C8T6 的整机开发：电路搭建、传感器与执行器接线、焊接装配、板级调试及全部程序编写</li>
+          <li><b>功能实现</b>：多路传感器数据采集与阈值判断，自动控制风扇、水泵与 LED 补光灯；LCD 实时显示，按键在线设置阈值</li>
+          <li><b>联网上传</b>：通过 Wi-Fi + MQTT 将数据上传至 OneNet 云平台，手机网页端可远程查看</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row">
+          <h3>车载平衡滚球运动控制系统（2026 电赛 H 题）</h3>
+          <span class="date">2026</span>
+        </div>
+        <ul class="points">
+          <li><b>团队协作（3 人）</b>：负责循迹与摆杆闭环控制程序设计、视觉定位调试，并承担整车软硬件联调与故障排查</li>
+          <li><b>技术方案</b>：红外光电循迹 + 摄像头检测钢球位置，PID 闭环控制摆杆，实现 ±5cm 往复与行驶中稳定（误差≤1cm）</li>
+          <li><b>成果</b>：获 2026 年全国大学生电子设计竞赛省二等奖</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 实训作品 -->
+    <section>
+      <h2>实训作品</h2>
+      <div class="works">
+        <p><b>智能空气检测器：</b>原理图、PCB Layout、焊接与整机调试</p>
+        <p><b>STM32 核心板：</b>原理图、打样、焊接与下载电路测试</p>
+        <p><b>八路抢答器：</b>按键、编码与数码管显示电路装配调试</p>
+        <p><b>蓝牙音箱：</b>音频模块、功放与电源电路装配调试</p>
+        <p><b>收音机：</b>调频接收与音频放大电路装配调试</p>
+        <p><b>USB 扩展坞：</b>参考开源方案焊接装配与供电测试</p>
       </div>
     </section>
 
     <!-- 荣誉奖项 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>荣誉奖项
-      </h2>
-      <div class="space-y-1 text-sm text-gray-600">
-        <p>
-          <span class="text-yellow-500">🏅</span>
-          2026 全国大学生电子设计竞赛省二等奖 &nbsp;·&nbsp; 2025 国家励志奖学金 &nbsp;·&nbsp; 2025 校级焊接技能大赛二等奖 &nbsp;·&nbsp;
-          2025 三好学生 &nbsp;·&nbsp; 2025 优秀学生骨干 &nbsp;·&nbsp; 2026 优秀学生干部
-        </p>
-        <p>
-          <span class="text-green-600">📘</span>
-          英语四级（CET-4） &nbsp;·&nbsp; 计算机等级证书（WPS） &nbsp;·&nbsp; HarmonyOS 应用开发者基础认证
-        </p>
+    <section>
+      <h2>荣誉奖项</h2>
+      <div class="honors-grid">
+        <span><b>2026</b> 全国大学生电子设计竞赛省二等奖</span>
+        <span><b>2025</b> 国家励志奖学金</span>
+        <span><b>2025</b> 校级焊接技能大赛二等奖</span>
+        <span><b>2025</b> 三好学生</span>
+        <span><b>2025</b> 优秀学生骨干</span>
+        <span><b>2026</b> 优秀学生干部</span>
       </div>
+      <p class="honors">英语四级（CET-4） &nbsp;·&nbsp; 计算机等级证书（WPS） &nbsp;·&nbsp; HarmonyOS 应用开发者基础认证</p>
     </section>
 
-    <!-- 专业技能 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>专业技能
-      </h2>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex gap-2">
-          <span class="text-blue-600 font-bold shrink-0">•</span>
-          <span>能够使用 <span class="font-medium text-gray-800">C 语言</span>完成嵌入式软件开发，熟悉数据结构、指针、结构体与内存管理；掌握 51、<span class="font-medium text-gray-800">STM32</span> 开发（标准库 / HAL 库 / 寄存器），了解 Cortex-M3 内核原理，能编写外设驱动、传感器采集与电机控制程序</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-blue-600 font-bold shrink-0">•</span>
-          <span>了解 <span class="font-medium text-gray-800">FreeRTOS</span> 的任务、信号量与事件组机制；熟练掌握 <span class="font-medium text-gray-800">UART</span> / <span class="font-medium text-gray-800">I2C</span> / <span class="font-medium text-gray-800">SPI</span> 协议，能编写驱动并配合示波器抓取波形、分析通信时序</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-blue-600 font-bold shrink-0">•</span>
-          <span>具备 <span class="font-medium text-gray-800">MQTT</span> 物联网开发经验（Wi-Fi 联网、OneNet 云平台）；了解计算机视觉基础，能用摄像头做图像采集与目标检测，并应用 <span class="font-medium text-gray-800">PID 算法</span>实现闭环控制（电赛 H 题钢球识别）</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-blue-600 font-bold shrink-0">•</span>
-          <span>掌握 <span class="font-medium text-gray-800">Linux</span> 基础命令与 <span class="font-medium text-gray-800">Git</span>，熟练使用 <span class="font-medium text-gray-800">Keil</span>、<span class="font-medium text-gray-800">VSCode</span>；熟练使用 <span class="font-medium text-gray-800">嘉立创EDA</span> 独立完成原理图绘制与 <span class="font-medium text-gray-800">PCB Layout</span>，具备打样成板经验</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-blue-600 font-bold shrink-0">•</span>
-          <span>熟练 <span class="font-medium text-gray-800">SMD / DIP 手工焊接</span>与返修，能用万用表、示波器、逻辑分析仪做上电测试与短路、虚焊排查；具备传感器、电机驱动、LCD、按键、无线模块与摄像头图传等电路搭建调试经验，熟悉 Arduino、ESP32、STM32、TI MSPM0 等平台</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 项目经历 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>项目经历
-      </h2>
-
-      <div class="mb-4">
-        <div class="flex justify-between items-baseline">
-          <h3 class="font-semibold text-gray-900">智能植物养护系统</h3>
-          <span class="text-xs text-gray-400 shrink-0 ml-2">2025</span>
-        </div>
-        <div class="text-sm text-gray-600 mt-1.5">
-          <p>
-            基于 STM32F103C8T6 独立完成的植物生长环境监测与自动调控系统，
-            <span class="font-medium text-gray-700">独立完成电路搭建、传感器与执行器接线、焊接装配、板级调试及全部程序开发</span>；自动控制风扇、水泵与补光灯，LCD 实时显示，按键设置阈值，通过 Wi-Fi + MQTT 将数据上传至 OneNet 云平台。
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-baseline">
-          <h3 class="font-semibold text-gray-900">车载平衡滚球运动控制系统（2026 电赛 H 题）</h3>
-          <span class="text-xs text-gray-400 shrink-0 ml-2">2026</span>
-        </div>
-        <div class="text-sm text-gray-600 mt-1.5">
-          <p>
-            2026 年全国大学生电子设计竞赛（TI 杯）H 题，3 人团队协作：负责循迹与摆杆闭环控制程序设计、视觉定位调试，
-            <span class="font-medium text-gray-700">并承担整车软硬件联调（模块接线检查、通电测试与故障排查）</span>；摄像头检测钢球位置，PID 闭环控制摆杆，实现 ±5cm 往复移动与行驶中动态稳定（误差≤1cm）。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 实训作品 -->
-    <section class="mb-6">
-      <h2 class="text-base font-bold text-gray-900 border-b pb-1 mb-3 flex items-center gap-1.5">
-        <span class="w-1 h-4 bg-blue-600 rounded-full inline-block"></span>实训作品
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-gray-600">
-        <span><span class="font-medium text-gray-800">智能空气检测器：</span>原理图、PCB、焊接与整机调试</span>
-        <span><span class="font-medium text-gray-800">STM32 核心板：</span>原理图、打样、焊接与下载电路测试</span>
-        <span><span class="font-medium text-gray-800">八路抢答器：</span>按键、编码与数码管显示电路装配调试</span>
-        <span><span class="font-medium text-gray-800">蓝牙音箱：</span>音频模块、功放与电源电路装配调试</span>
-        <span><span class="font-medium text-gray-800">收音机：</span>调频接收与音频放大电路装配调试</span>
-        <span><span class="font-medium text-gray-800">USB 扩展坞：</span>参考开源方案焊接装配与供电测试</span>
-      </div>
-    </section>
-
-  </div>
+  </main>
 </body>
 </html>
